@@ -45,6 +45,10 @@ class IndexController extends Controller
     {
         $data = Tournament::find($id);
 
+        if ($data->t_started) {
+            return redirect()->back()->with('error', 'Toernooi is al begonnen en kan geen aanpassingen bevatten');
+        }
+
         $data->t_name = $request->t_name;
         $data->t_date = $request->t_date;
         $data->t_started = request('t_started') ? 1 : 0;
@@ -62,7 +66,7 @@ class IndexController extends Controller
     {
         if ($request->hasFile('XMLfile')) {
             $file = $request->file('XMLfile');
-            $this->readXML($file->getRealPath(),$request->t_id);
+            $this->readXML($file->getRealPath(), $request->t_id);
             return redirect()->back()->with('success', 'Players imported');
         }
 
@@ -141,8 +145,9 @@ class IndexController extends Controller
                 ->pluck('p_wid');
         }
 
-        if ($players->count() < 2) {
-            return redirect()->back()->with('error', 'Not enough players');
+        if ($players->count() === 1) {
+            $winner = Player::find($players->first());
+            return redirect()->back()->with('success', "{$winner->p_name} heeft gewonnen!");
         }
 
         for ($i = 0; $i < $players->count(); $i += 2) {
@@ -231,8 +236,8 @@ class IndexController extends Controller
                 $batchData[] = [
                     'p_name' => trim(
                         ($aanmeldingData['spelervoornaam']) . ' ' .
-                        ($aanmeldingData['spelertussenvoegsels']) . ' ' .
-                        ($aanmeldingData['spelerachternaam'])
+                            ($aanmeldingData['spelertussenvoegsels']) . ' ' .
+                            ($aanmeldingData['spelerachternaam'])
                     ),
                     'p_school' => $aanmeldingData['schoolnaam'],
                     't_id' => $t_id,

@@ -14,6 +14,13 @@
     <a href="{{ route('generate_Matches', [$tournament->id, 1]) }}">
         Generate Match test
     </a>
+    @if (\Session::has('success'))
+    <div class="alert alert-success">
+        <ul>
+            <li>{!! \Session::get('success') !!}</li>
+        </ul>
+    </div>
+    @endif
     @foreach ($openMatches as $match)
     <form action="{{ route('giveScores') }}" method="POST">
         @csrf
