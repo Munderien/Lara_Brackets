@@ -11,7 +11,7 @@ use App\Models\Tournament;
 use App\Models\Player;
 use App\Models\Matches;
 use App\Models\Score;
-
+use Illuminate\Notifications\Action;
 use XMLReader;
 
 class IndexController extends Controller
@@ -114,6 +114,8 @@ class IndexController extends Controller
     }
     public function show_One_Tourney($id)
     {
+        $this->checkDate($id);
+
         $tournament = Tournament::findOrFail($id);
         $players = Player::where('t_id', $id)->get();
 
@@ -169,12 +171,10 @@ class IndexController extends Controller
         return view('Match', [
             'tournament' => Tournament::findOrFail($id),
 
-            // Matches that still need a score
             'openMatches' => Matches::where('t_id', $id)
                 ->whereNull('s_id')
                 ->get(),
 
-            // Matches that already have a score
             'scoredMatches' => Matches::where('t_id', $id)
                 ->whereNotNull('s_id')
                 ->get(),
@@ -208,7 +208,16 @@ class IndexController extends Controller
 
         return redirect()->back();
     }
+    public function checkDate($id) 
+    {
+        $date = today()->format('Y-m-d');
+        $tournament = Tournament::findOrFail($id);
 
+        if ($tournament->t_date <= $date) {
+            $tournament->t_started = 1;
+        }
+        $tournament->save();
+    }
     public function readXML($path, $t_id)
     {
         $batchSize = 100;
