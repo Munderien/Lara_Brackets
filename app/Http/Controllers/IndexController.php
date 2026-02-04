@@ -11,7 +11,7 @@ use App\Models\Tournament;
 use App\Models\Player;
 use App\Models\Matches;
 use App\Models\Score;
-
+use Illuminate\Notifications\Action;
 use XMLReader;
 
 class IndexController extends Controller
@@ -114,6 +114,8 @@ class IndexController extends Controller
     }
     public function show_One_Tourney($id)
     {
+        $this->checkDate($id);
+
         $tournament = Tournament::findOrFail($id);
         $players = Player::where('t_id', $id)->get();
 
@@ -150,31 +152,47 @@ class IndexController extends Controller
             return redirect()->back()->with('success', "{$winner->p_name} heeft gewonnen!");
         }
 
+        $bye = $m_round == 1 ? $this->byeFunctionality($t_id) : 0;
         for ($i = 0; $i < $players->count(); $i += 2) {
+            $isbye = $bye > 0;
+
             Matches::create([
                 'm_round' => $m_round,
                 't_id'    => $t_id,
                 'p_id1'   => $players[$i],
-                'p_id2'   => $players[$i + 1],
+                'p_id2'   => $isbye ? null : $players[$i + 1],
                 's_id'    => null,
-                'p_wid'   => null,
+                'p_wid'   => $isbye ? $players[$i] : null,
             ]);
-        }
 
+            if($isbye) {
+                $bye--;
+                $i--;
+            }
+
+        }
         return redirect()->back()->with('success', "Round {$m_round} generated");
     }
 
+    public function byeFunctionality($t_id) {
+        $s = Player::where('t_id', $t_id)->count();
+        $m = 1;
+
+        while ($m < $s) {
+            $m *= 2;
+        }
+
+        return $m - $s;
+    }
     public function getAllMatches($id)
     {
         return view('Match', [
             'tournament' => Tournament::findOrFail($id),
 
-            // Matches that still need a score
             'openMatches' => Matches::where('t_id', $id)
-                ->whereNull('s_id')
+                ->whereNull('p_wid')
                 ->get(),
 
-            // Matches that already have a score
             'scoredMatches' => Matches::where('t_id', $id)
                 ->whereNotNull('s_id')
                 ->get(),
@@ -198,7 +216,7 @@ class IndexController extends Controller
         } elseif ($s2 > $s1) {
             $winnerId = $match->p_id2;
         } else {
-            return back()->with('error', 'Mag geen gelijkspel'); // Geef error wanneer gelijkspel (gelijkspel kan niet!)
+            return back()->with('error', 'Mag geen gelijkspel'); 
         }
 
         $match->update([
@@ -208,7 +226,16 @@ class IndexController extends Controller
 
         return redirect()->back();
     }
+    public function checkDate($id) 
+    {
+        $date = today()->format('Y-m-d');
+        $tournament = Tournament::findOrFail($id);
 
+        if ($tournament->t_date <= $date) {
+            $tournament->t_started = 1;
+        }
+        $tournament->save();
+    }
     public function readXML($path, $t_id)
     {
         $batchSize = 100;
