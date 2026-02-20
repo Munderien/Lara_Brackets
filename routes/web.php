@@ -40,8 +40,7 @@ route::post('/edit_player/{id}', [PlayerController::class, 'edit_player'])->name
 
 route::post('/delete_tourney/{id}', [TournamentController::class, 'delete_tourney'])->name('delete_tourney');
 
-Route::post('/tournament/{id}/delete-player', [PlayerController::class, 'delete_player'])
-    ->name('delete_player');
+Route::post('/tournament/{id}/delete-player', [PlayerController::class, 'delete_player'])->name('delete_player');
 
 Route::get('t_started');
 

@@ -36,7 +36,7 @@
                                     </a>
 
                                     <ul class="dropdown-menu">
-                                        @foreach ($tournaments as $tournament)
+                                        @foreach ($tou0rnaments as $tournament)
                                         <li>
                                             <a href="{{ route('tournament.show', $tournament->id) }}">
                                                 {{ $tournament->t_name }}

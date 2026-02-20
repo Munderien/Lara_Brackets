@@ -1,0 +1,70 @@
+.dialog-overlay {
+    position: fixed;
+    display: none;
+    inset: 0;                 /* shorthand for top/left/right/bottom */
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999999;          /* higher just in case */
+
+    display: flex;
+    align-items: center;      /* vertical center */
+    justify-content: center;  /* horizontal center */
+}
+
+.dialog {
+    width: 400px;
+    max-width: 90%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+
+    animation: dialogFade 0.2s ease;
+}
+
+@keyframes dialogFade {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.dialog header {
+    padding: 12px 16px;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+}
+
+.dialog-msg {
+    padding: 20px;
+    font-size: 15px;
+}
+
+.dialog footer {
+    padding: 12px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.button-danger {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 6px 18px;
+    border-radius: 4px;
+}
+
+.button-default {
+    background: #e0e0e0;
+    border: none;
+    padding: 6px 18px;
+    border-radius: 4px;
+}

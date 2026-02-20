@@ -42,7 +42,7 @@ class TournamentController extends Controller
     {
         Tournament::find($id)->delete();
 
-        return redirect::to("http://127.0.0.1:8000/");
+        return redirect()->back();
     }
     public function show_Tournaments(): View
     {
