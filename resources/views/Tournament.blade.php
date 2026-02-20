@@ -21,8 +21,6 @@
     <h1>{{ $tournament->t_name }}</h1>
     <p>ID: {{ $tournament->id }}</p>
     <center>
-        <h1 class="div_deg">Go to tournament standings</h1>
-        <a href="{{ route('matches.show', $tournament->id) }}">Match Standings</a>
         <h1 class="div_deg">Edit Tournament</h1>
         <form action="{{ route('edit_tourney', $tournament->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
@@ -126,9 +124,6 @@
             document.getElementById('playerSelect').addEventListener('change', function() {
                 const id = this.value;
                 const player = players.find(p => p.id == id);
-
-                // Set form action
-                document.getElementById('edit_player').action = '/edit_player/' + id;
 
                 // Fill inputs
                 document.getElementById('p_name').value = player.p_name;
