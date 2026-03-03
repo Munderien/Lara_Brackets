@@ -1,0 +1,252 @@
+/* ============================= */
+/* GLOBAL STYLING */
+/* ============================= */
+
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Poppins', sans-serif;
+    color: #e2e8f0; /* brighter text */
+    min-height: 100vh;
+}
+
+.container {
+    margin-top: 60px;
+}
+
+/* ============================= */
+/* TOURNAMENT HEADER */
+/* ============================= */
+
+.tournament-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.tournament-title {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.status-badge {
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-waiting {
+    background: #facc15;
+    color: #000;
+}
+
+.status-progress {
+    background: #3b82f6;
+}
+
+.status-finished {
+    background: #22c55e;
+}
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.btn-primary-custom {
+    background: linear-gradient(45deg, #6366f1, #8b5cf6);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+}
+
+/* ============================= */
+/* PROGRESS BAR */
+/* ============================= */
+
+.progress-wrapper {
+    margin-bottom: 50px;
+}
+
+.progress-bar-custom {
+    height: 14px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    transition: width 0.4s ease;
+}
+
+/* ============================= */
+/* MATCH CARDS */
+/* ============================= */
+
+.match-card {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: 0.3s ease;
+    color: #e2e8f0; /* ensure readable */
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+}
+
+.match-open {
+    border-left: 6px solid #facc15;
+}
+
+.match-finished {
+    border-left: 6px solid #22c55e;
+    background: #1e293b;
+}
+
+.match-title {
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #cbd5e1; /* brighter gray */
+}
+
+/* ============================= */
+/* PLAYER ROW */
+/* ============================= */
+
+.player-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-weight: 600;
+    font-size: 16px;
+    color: #f8fafc; /* near white */
+}
+
+.player-score {
+    width: 60px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    text-align: center;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.winner {
+    color: #22c55e;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.loser {
+    opacity: 0.6;
+}
+
+/* ============================= */
+/* SECTION TITLES */
+/* ============================= */
+
+.section-title {
+    font-size: 22px;
+    margin: 40px 0 20px 0;
+    font-weight: 700;
+    color: #ffffff; /* pure white */
+}
+
+/* ============================= */
+/* BRACKET LAYOUT */
+/* ============================= */
+
+.bracket {
+    display: flex;
+    gap: 60px;
+    overflow-x: auto;
+    padding-bottom: 30px;
+}
+
+.bracket-round {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.bracket-round-title {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.bracket-match {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    min-width: 180px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================= */
+/* MODAL */
+/* ============================= */
+
+.modal-content {
+    background: #1e293b;
+    color: white;
+    border-radius: 18px;
+}
+
+.modal-header {
+    border-bottom: 1px solid #334155;
+}
+
+.modal-footer {
+    border-top: 1px solid #334155;
+}
+
+/* ============================= */
+/* ALERTS */
+/* ============================= */
+
+.alert-success {
+    background: #22c55e;
+    color: #000;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.alert-danger {
+    background: #ef4444;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* ============================= */
+/* SCROLLBAR */
+/* ============================= */
+
+::-webkit-scrollbar {
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 10px;
+}
