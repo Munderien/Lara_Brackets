@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -54,15 +55,15 @@ class MatchController extends Controller
                 'p_wid'   => $isbye ? $players[$i] : null,
             ]);
 
-            if($isbye) {
+            if ($isbye) {
                 $bye--;
                 $i--;
             }
-
         }
         return redirect()->back()->with('success', "Round {$m_round} generated");
     }
-    public function byeFunctionality($t_id) {
+    public function byeFunctionality($t_id)
+    {
         $s = Player::where('t_id', $t_id)->count();
         $m = 1;
 
@@ -104,7 +105,7 @@ class MatchController extends Controller
         } elseif ($s2 > $s1) {
             $winnerId = $match->p_id2;
         } else {
-            return back()->with('error', 'Mag geen gelijkspel'); 
+            return back()->with('error', 'Mag geen gelijkspel');
         }
 
         $match->update([
@@ -112,7 +113,21 @@ class MatchController extends Controller
             'p_wid' => $winnerId,
         ]);
 
+        // Volgende round
+
+        $currentRound = $match->m_round;
+        $tournamentId = $match->t_id;
+
+        $openMatches = Matches::where('t_id', $tournamentId)
+            ->where('m_round', $currentRound)
+            ->whereNull('p_wid')
+            ->count();
+
+        if ($openMatches == 0) {
+            $this->generate_Matches($tournamentId);
+        }
+
+
         return redirect()->back();
     }
 }
-?>
