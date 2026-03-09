@@ -24,6 +24,9 @@ Route::get('/Home', fn() => view('Home'))
 
 Route::get('/Match/{id}', [MatchController::class, 'getAllMatches'])
     ->name('matches.show');
+
+Route::get('/AllTournaments', fn() => view('AllTournaments'))
+    ->name('AllTournaments');
 /*
 Route::get('/Home', function() {
     return view('Home');

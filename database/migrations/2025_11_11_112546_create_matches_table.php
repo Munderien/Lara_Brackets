@@ -16,9 +16,9 @@ return new class extends Migration
             $table->integer('m_round');
             $table->foreignId('t_id')->constrained('tournaments')->onDelete('cascade');
             $table->foreignId('p_id1')->constrained('players')->onDelete('cascade');
-            $table->foreignId('p_id2')->constrained('players')->onDelete('cascade');
-            $table->foreignId('s_id')->constrained('scores')->onDelete('cascade');
-            $table->integer('p_id');
+            $table->foreignId('p_id2')->nullable()->constrained('players')->onDelete('cascade');
+            $table->foreignId('s_id')->nullable()->constrained('scores')->onDelete('cascade');
+            $table->integer('p_id')->nullable();
             $table->timestamps();
         });
     }

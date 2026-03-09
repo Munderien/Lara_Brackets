@@ -7,18 +7,43 @@
     <title>Welcome to Lara Brackets</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('Style/Tournament.css') }}">
+    <link rel="stylesheet" href="{{ asset('Style/Navbar.css') }}">
 </head>
 
 <body>
-    @include('navbar')
+    <!-- NAVBAR -->
+    <div class="masthead">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="{{ route('index') }}">Lara Brackets</a>
+            </div>
 
+            <ul class="nav-links">
+                <li><a href="{{ route('index') }}">Home</a></li>
+                <li><a href="{{ route('home') }}">Maak Toernooi</a></li>
+                <li class="dropdown">
+                    <a href="#">Toernooien ▾</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($tournaments as $tournament)
+                        <li>
+                            <a href="{{ route('tournament.show', $tournament->id) }}">
+                                {{ $tournament->t_name }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <br> <br>
     <div class="container">
 
         {{-- ================= HEADER ================= --}}
         <div class="tournament-header">
             <div>
                 <div class="tournament-title">
-                    {{ $tournament->name }}
+                    {{ $tournament->t_name }}
                 </div>
                 <span class="status-badge status-progress">
                     In Progress
@@ -59,7 +84,7 @@
                 {{-- Player 1 --}}
                 <div class="player-row">
                     <span class="player-name">
-                        Player {{ $match->p_id1 }}
+                     {{ $match->player1->p_name }}
                     </span>
 
                     <input type="number"
@@ -72,7 +97,7 @@
                 {{-- Player 2 --}}
                 <div class="player-row">
                     <span class="player-name">
-                        Player {{ $match->p_id2 }}
+                        {{ $match->player2->p_name }}
                     </span>
 
                     <input type="number"
@@ -108,18 +133,18 @@
 
             <div class="player-row">
                 <span class="player-name {{ $match->p_wid == $match->p_id1 ? 'winner' : 'loser' }}">
-                    Player {{ $match->p_id1 }}
+                    {{ $match->player1->p_name }}
                 </span>
             </div>
 
             <div class="player-row">
                 <span class="player-name {{ $match->p_wid == $match->p_id2 ? 'winner' : 'loser' }}">
-                    Player {{ $match->p_id2 }}
+                    {{ $match->player2->p_name }}
                 </span>
             </div>
 
             <div class="mt-2">
-                <strong>Score:</strong> {{ $match->score->s_str ?? '' }}
+                <strong>Score:</strong> {{ $match->scores->s_str ?? '' }}
             </div>
 
         </div>
