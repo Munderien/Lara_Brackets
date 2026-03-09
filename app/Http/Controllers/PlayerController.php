@@ -9,6 +9,14 @@ use XMLReader;
 
 class PlayerController extends Controller
 {
+    /*
+    Add players to tournament 
+
+    Check if request has an xml file, if so then it uses the file, else the given info in the request
+
+    Gets player model and asigns given values to the model 
+    Save data with given values and add player to the database
+    */
     public function add_player(Request $request)
     {
         if ($request->hasFile('XMLfile')) {
@@ -27,6 +35,13 @@ class PlayerController extends Controller
 
         return redirect()->back();
     }
+    /*
+    Edit existing player in tournament with the new values
+
+    Get player with matching id 
+    Asign new data given to him from user
+    Save data with given values and update player to the database
+    */
     public function edit_player(Request $request, $id)
     {
         $data = Player::find($id);
@@ -39,6 +54,13 @@ class PlayerController extends Controller
 
         return redirect()->back();
     }
+    /*
+    Delete player from tournament
+
+    Get player from input field
+    Check if player is in given tournament
+    Delete player from tournament
+    */
     public function delete_player(Request $request, $tournamentId)
     {
         Player::where('id', $request->player_id)
@@ -47,6 +69,9 @@ class PlayerController extends Controller
 
         return redirect()->back()->with('success', 'Player deleted');
     }
+    /*
+    Get everyplayer in tournament
+    */
     public function show_Players()
     {
         $players = DB::table('players')->get();
@@ -54,6 +79,18 @@ class PlayerController extends Controller
         return view('Tournament', compact('players'));
     }
 
+    /*
+    Import players from xml file into tournament
+
+    Open xml file using xmlreader
+    Read through xml nodes until <aanmelding> is found
+    Extract data in <aanmelding> node
+    Combine name to a full name
+    Add player data into batch array 
+    If there are 100 players into batch array, add players to the tournament/database and continue to read where it left off
+
+    If finished reading through, insert the players in batch array to the tournament/database and close reader
+    */
     public function readXML($path, $t_id)
     {
         $batchSize = 100;

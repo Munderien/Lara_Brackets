@@ -16,10 +16,16 @@ class Matches extends Model
         'p_wid' // player winner id
     ];
     public function scores() {
-        return $this->belongsTo(Score::class);
+        return $this->belongsTo(Score::class, 's_id', 'id');
     }
     public function players() {
         return $this->belongsTo(Player::class);
+    }
+    public function player1() {
+        return $this->belongsTo(Player::class, 'p_id1');
+    }
+    public function player2() {
+        return $this->belongsTo(Player::class, 'p_id2');
     }
     public function tournaments() {
         return $this->belongsTo(Tournament::class);

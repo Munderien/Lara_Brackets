@@ -12,6 +12,17 @@ use App\Models\Score;
 
 class MatchController extends Controller
 {
+    /*
+    Generate matches based on tournament id 
+    
+    Get the round number based on which and if there was a last round, if not its round 1 otherwise its lastround plus 1
+    Check if there are unfinished matches from previous round (if there are, there cant be a next round)
+    
+    If it is round one, get all players and put them in a match, else get the previous round winners 
+    If there is only one player found, then he or she wins the tournament
+
+    For the first round, check if bye function is needed and put the players against other players OR a bye if they have no opponent
+    */
     public function generate_Matches($t_id)
     {
         $lastRound = Matches::where('t_id', $t_id)->max('m_round');
@@ -62,6 +73,14 @@ class MatchController extends Controller
         }
         return redirect()->back()->with('success', "Round {$m_round} generated");
     }
+    /*
+    Calculates how many byés are needed in a tournament
+
+    Get tot number of players in the tournament
+    Find the nearest power of 2 that is greater than or equal to the player count
+    Calculate the difference between the power of 2 and the player count
+    Return the number of byes required to complete the bracket
+    */
     public function byeFunctionality($t_id)
     {
         $s = Player::where('t_id', $t_id)->count();
@@ -73,20 +92,40 @@ class MatchController extends Controller
 
         return $m - $s;
     }
+    /*
+    Get all matches based on if played or not
+    */
     public function getAllMatches($id)
     {
         return view('Match', [
             'tournament' => Tournament::findOrFail($id),
 
+            'openMatches' => Matches::with(['player1'], ['player2'])
+            ->where('t_id', $id)
+            ->whereNull('p_wid')
+            ->get(),
+
+            /*
             'openMatches' => Matches::where('t_id', $id)
                 ->whereNull('p_wid')
                 ->get(),
+            */
 
             'scoredMatches' => Matches::where('t_id', $id)
                 ->whereNotNull('s_id')
                 ->get(),
         ]);
     }
+    /*
+    Give score to match 
+
+    Get match from request form
+    Fill in player's score
+    Compare players score to see who won 
+    Update match row with score and the player who won
+
+    If there are no more matches to be played, the matches will be generated automatically
+    */
     public function giveScores(Request $request)
     {
         $match = Matches::where('id', $request->match_id)

@@ -20,42 +20,52 @@
 
             <div class="container">
 
-                <div class="masthead clearfix">
-                    <div class="container inner">
-                        <h3 class="masthead-brand">Cover</h3>
-                        <nav>
-                            <ul class="nav masthead-nav">
-                                <li class="active"><a href="{{ route('index') }}">Home</a></li>
-                                <li><a href="{{ route('home') }}">Maak Toernooi</a></li>
-                                <li class="dropdown">
-                                    <a href="#"
-                                        class="dropdown-toggle"
-                                        data-toggle="dropdown"
-                                        onclick="return false;">
-                                        Toernooien <span class="caret"></span>
-                                    </a>
+                <div class="masthead">
+                    <div class="nav-container">
+                        <div class="nav-logo">
+                            <a href="{{ route('index') }}">Lara Brackets</a>
+                        </div>
 
-                                    <ul class="dropdown-menu">
-                                        @foreach ($tournaments as $tournament)
-                                        <li>
-                                            <a href="{{ route('tournament.show', $tournament->id) }}">
-                                                {{ $tournament->t_name }}
-                                            </a>
-                                        </li>
-                                        @endforeach
-                                    </ul>
-                                </li>
-                            </ul>
-                        </nav>
+                        <ul class="nav-links">
+                            <li><a href="{{ route('index') }}">Home</a></li>
+                            <li><a href="{{ route('home') }}">Maak Toernooi</a></li>
+                            <li class="dropdown">
+                                <a href="#" data-toggle="dropdown">Toernooien ▾</a>
+                                <ul class="dropdown-menu">
+                                    @foreach ($tournaments as $tournament)
+                                    <li>
+                                        <a href="{{ route('tournament.show', $tournament->id) }}">
+                                            {{ $tournament->t_name }}
+                                        </a>
+                                    </li>
+                                    @endforeach
+                                </ul>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
                 <div class="inner cover">
-                    <h1 class="cover-heading">Laravel tournooi systeem.</h1>
-                    <p class="lead">Dit is een simpel tournooi systeem gemaakt in laravel, bootstrap en mysql.</p>
-                    <p class="lead">
-                        <a href="{{ route('home') }}" class="btn btn-lg btn-default">Maak een toernooi!</a>
-                    </p>
+                    <div class="hero">
+                        <div class="hero-overlay"></div>
+
+                        <div class="hero-content">
+                            <h1 class="hero-title">Lara Brackets</h1>
+                            <p class="hero-subtitle">
+                                Organiseer. Speel. Win.
+                            </p>
+
+                            <div class="hero-buttons">
+                                <a href="{{ route('home') }}" class="btn-primary-custom">
+                                    Maak een Toernooi
+                                </a>
+
+                                <a href="{{ route('AllTournaments') }}" class="btn-secondary-custom">
+                                    Bekijk Toernooien
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>

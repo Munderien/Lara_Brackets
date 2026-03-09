@@ -15,7 +15,7 @@ use Illuminate\Notifications\Action;
 
 class IndexController extends Controller
 {
-    // Returned the welcome page from the controller
+    // Returnes the webpages of the website
     public function test()
     {
         return view('welcome');
@@ -27,5 +27,9 @@ class IndexController extends Controller
     public function home()
     {
         return view('home');
+    }
+    public function AllTournaments()
+    {
+        return view('AllTournaments');
     }
 }
