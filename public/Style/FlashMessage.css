@@ -1,0 +1,46 @@
+.flash-wrapper {
+    max-width: 1200px;
+    margin: 100px auto 20px auto;
+    padding: 0 20px;
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    animation: flashSlideIn 0.35s ease;
+}
+
+.flash-icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.flash-success {
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    color: #dcfce7;
+}
+
+.flash-error {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fee2e2;
+}
+
+@keyframes flashSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

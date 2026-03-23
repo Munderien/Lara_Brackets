@@ -18,6 +18,8 @@ Route::get('/Index', function () {
 */
 Route::get('/Tournament/{id}', [TournamentController::class, 'show_One_Tourney'])->name('tournament.show');
 
+Route::get('/Players/{id}', [IndexController::class, 'allPlayers'])->name('allPlayers');
+
 
 Route::get('/Home', fn() => view('Home'))
     ->name('home');
@@ -39,9 +41,9 @@ Route::post('/add_player', [PlayerController::class, 'add_player'])->name('add_p
 
 Route::post('/edit_tourney/{id}', [TournamentController::class, 'edit_tourney'])->name('edit_tourney');
 
-route::post('/edit_player/{id}', [PlayerController::class, 'edit_player'])->name('edit_player');
+Route::post('/edit_player', [PlayerController::class, 'edit_player'])->name('edit_player');
 
-route::post('/delete_tourney/{id}', [TournamentController::class, 'delete_tourney'])->name('delete_tourney');
+Route::post('/delete_tourney/{id}', [TournamentController::class, 'delete_tourney'])->name('delete_tourney');
 
 Route::post('/tournament/{id}/delete-player', [PlayerController::class, 'delete_player'])->name('delete_player');
 
@@ -55,4 +57,4 @@ Route::get('/generate_Matches/{id}', [MatchController::class, 'generate_Matches'
 
 Route::post('/giveScores', [MatchController::class, 'giveScores'])->name('giveScores');
 
-route::get('/', [IndexController::class, 'index']);
+Route::get('/', [IndexController::class, 'index']);

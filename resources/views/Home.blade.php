@@ -3,6 +3,7 @@
 <head>
     <link href="{{ asset('Style/Forms.css') }}" rel="stylesheet">
     <link href="{{ asset('Style/Navbar.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('Style/FlashMessage.css') }}">
 </head>
 
 <body>
@@ -19,13 +20,38 @@
             <ul class="nav-links">
                 <li><a href="{{ route('index') }}">Home</a></li>
                 <li><a href="{{ route('home') }}">Maak Toernooi</a></li>
+                <li><a href="{{ route('AllTournaments') }}">Alle Toernooien</a></li>
                 <li class="dropdown">
-                    <a href="#">Toernooien ▾</a>
+                    <a href="#">Edit Toernooien ▾</a>
                     <ul class="dropdown-menu">
-                        @foreach ($tournaments as $tournament)
+                        @foreach ($tournaments as $t)
                         <li>
-                            <a href="{{ route('tournament.show', $tournament->id) }}">
-                                {{ $tournament->t_name }}
+                            <a href="{{ route('tournament.show', $t->id) }}">
+                                {{ $t->t_name }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Toernooi spelers ▾</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($tournaments as $t)
+                        <li>
+                            <a href="{{ route('allPlayers', $t->id) }}">
+                                {{ $t->t_name }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Toernooi Matches ▾</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($tournaments as $t)
+                        <li>
+                            <a href="{{ route('matches.show', $t->id) }}">
+                                {{ $t->t_name }}
                             </a>
                         </li>
                         @endforeach
@@ -35,7 +61,24 @@
         </div>
     </div>
 
+    <div class="flash-wrapper">
+        @if(session('success'))
+        <div class="flash-message flash-success">
+            <span class="flash-icon">✓</span>
+            <span>{{ session('success') }}</span>
+        </div>
+        @endif
+
+        @if(session('error'))
+        <div class="flash-message flash-error">
+            <span class="flash-icon">⚠</span>
+            <span>{{ session('error') }}</span>
+        </div>
+        @endif
+    </div>
+
     <div class="page-wrapper">
+
 
         <div class="form-card create-card">
             <h2>Create Tournament</h2>
@@ -51,7 +94,7 @@
 
                 <div class="form-group">
                     <label>Date</label>
-                    <input type="date" name="t_date" required>
+                    <input type="date" min="{{ now()->toDateString() }}" name="t_date" required>
                 </div>
 
                 <button type="submit" class="match-btn">Create Tournament</button>

@@ -161,7 +161,7 @@ body {
 }
 
 .nav-links li a {
-  color: white;
+  color: crimson;
   text-decoration: none;
   font-weight: 500;
   transition: 0.3s ease;

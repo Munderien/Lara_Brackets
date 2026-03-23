@@ -8,6 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('Style/Tournament.css') }}">
     <link rel="stylesheet" href="{{ asset('Style/Navbar.css') }}">
+    <link rel="stylesheet" href="{{ asset('Style/FlashMessage.css') }}">
 </head>
 
 <body>
@@ -21,13 +22,38 @@
             <ul class="nav-links">
                 <li><a href="{{ route('index') }}">Home</a></li>
                 <li><a href="{{ route('home') }}">Maak Toernooi</a></li>
+                <li><a href="{{ route('AllTournaments') }}">Alle Toernooien</a></li>
                 <li class="dropdown">
-                    <a href="#">Toernooien ▾</a>
+                    <a href="#">Edit Toernooien ▾</a>
                     <ul class="dropdown-menu">
-                        @foreach ($tournaments as $tournament)
+                        @foreach ($tournaments as $t)
                         <li>
-                            <a href="{{ route('tournament.show', $tournament->id) }}">
-                                {{ $tournament->t_name }}
+                            <a href="{{ route('tournament.show', $t->id) }}">
+                                {{ $t->t_name }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Toernooi spelers ▾</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($tournaments as $t)
+                        <li>
+                            <a href="{{ route('allPlayers', $t->id) }}">
+                                {{ $t->t_name }}
+                            </a>
+                        </li>
+                        @endforeach
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Toernooi Matches ▾</a>
+                    <ul class="dropdown-menu">
+                        @foreach ($tournaments as $t)
+                        <li>
+                            <a href="{{ route('matches.show', $t->id) }}">
+                                {{ $t->t_name }}
                             </a>
                         </li>
                         @endforeach
@@ -57,12 +83,22 @@
         </div>
 
 
-        {{-- ================= SUCCESS MESSAGE ================= --}}
-        @if (\Session::has('success'))
-        <div class="alert-success mb-4">
-            {!! \Session::get('success') !!}
+        {{-- ================= SUCCESS AND ERROR MESSAGE ================= --}}
+        <div class="flash-wrapper">
+            @if(session('success'))
+            <div class="flash-message flash-success">
+                <span class="flash-icon">✓</span>
+                <span>{{ session('success') }}</span>
+            </div>
+            @endif
+
+            @if(session('error'))
+            <div class="flash-message flash-error">
+                <span class="flash-icon">⚠</span>
+                <span>{{ session('error') }}</span>
+            </div>
+            @endif
         </div>
-        @endif
 
 
         {{-- ================= OPEN MATCHES ================= --}}
@@ -84,7 +120,7 @@
                 {{-- Player 1 --}}
                 <div class="player-row">
                     <span class="player-name">
-                     {{ $match->player1->p_name }}
+                        {{ $match->player1->p_name }}
                     </span>
 
                     <input type="number"
@@ -139,12 +175,12 @@
 
             <div class="player-row">
                 <span class="player-name {{ $match->p_wid == $match->p_id2 ? 'winner' : 'loser' }}">
-                    {{ $match->player2->p_name }}
+                    {{ $match->player2->p_name ?? 'Bye' }}
                 </span>
             </div>
 
             <div class="mt-2">
-                <strong>Score:</strong> {{ $match->scores->s_str ?? '' }}
+                <strong>Score:</strong> {{ $match->scores->s_str ?? 'Automatic win, no score' }}
             </div>
 
         </div>

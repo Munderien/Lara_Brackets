@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class TournamentController extends Controller
 
         $data->save();
 
-        return redirect()->back();
+        return redirect()->route('home')->with('success', 'toernooi toegevoegd');
     }
     /*
     Edit existing Tournament with the new values
@@ -38,21 +39,38 @@ class TournamentController extends Controller
     If tournament has already started, you cant make any changes to it
     Get new data given from user
     Save data with given values and update Tournament to the database
+
+    Update: Had to count players and when it is less than 2, you cant start the tournament
     */
     public function edit_tourney(Request $request, $id)
     {
+        $oldtournament = Tournament::findOrFail($id);
+
+        if ($oldtournament->t_started === 1) {
+            return redirect()->back()->with('error', 'Geen aanpassingen aan toernooi als die al gestart is');
+        }
         $data = Tournament::find($id);
 
-        if ($data->t_started) {
-            return redirect()->back()->with('error', 'Toernooi is al begonnen en kan geen aanpassingen bevatten');
-        }
+        $players = Player::where('t_id', $id)->get()->count();
 
         $data->t_name = $request->t_name;
         $data->t_date = $request->t_date;
-        $data->t_started = request('t_started') ? 1 : 0;
+
+        if ($players < 2 && $request->t_started) {
+
+            $data->t_started = 0;
+
+            $data->save();
+
+            return redirect()
+                ->route('tournament.show', $id)
+                ->with('error', 'Kan geen toernooi starten met minder dan 2 spelers');
+        } else {
+            $data->t_started = $request->t_started ? 1 : 0;
+        }
         $data->save();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'toernooi gewijzigd!');
     }
     /*
     Delete tournament from database
@@ -66,7 +84,7 @@ class TournamentController extends Controller
     {
         Tournament::find($id)->delete();
 
-        return redirect()->back();
+        return redirect()->route('AllTournaments')->with('success', 'toernooi verwijderd!');
     }
     // Show every tournament in database
     public function show_Tournaments(): View
@@ -87,6 +105,7 @@ class TournamentController extends Controller
 
         $tournament = Tournament::findOrFail($id);
         $players = Player::where('t_id', $id)->get();
+        $tournaments = Tournament::all();
 
         return view('Tournament', compact('tournament', 'players'));
     }
@@ -99,15 +118,19 @@ class TournamentController extends Controller
 
     Save changes of tournament and push it to database
     */
-    public function checkDate($id) 
+    public function checkDate($id)
     {
         $date = today()->format('Y-m-d');
         $tournament = Tournament::findOrFail($id);
+        $players = Player::where('t_id', $id)->count();
 
         if ($tournament->t_date <= $date) {
-            $tournament->t_started = 1;
+            if ($players > 1)
+                $tournament->t_started = 1;
+            else
+                return redirect()->route('tournament.show', $id)->with('error', 'Kan niet autostarten omdat er minder als 2 spelers zijn');
         }
+
         $tournament->save();
     }
 }
-?>

@@ -1,10 +1,12 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 use App\Models\Player;
+use App\Models\Tournament;
 use XMLReader;
 
 class PlayerController extends Controller
@@ -19,10 +21,17 @@ class PlayerController extends Controller
     */
     public function add_player(Request $request)
     {
+        $tournament = Tournament::findOrFail($request->t_id);
+
+        if ($tournament->t_started) {
+            return redirect()->route('allPlayers', $request->t_id)->with('error', 'Toernooi is al gestart, kan geen spelers toevoegen');
+        }
+
+
         if ($request->hasFile('XMLfile')) {
             $file = $request->file('XMLfile');
             $this->readXML($file->getRealPath(), $request->t_id);
-            return redirect()->back()->with('success', 'Players imported');
+            return redirect()->route('allPlayers', $request->t_id)->with('success', 'Players imported');
         }
 
         $data = new Player;
@@ -33,7 +42,7 @@ class PlayerController extends Controller
 
         $data->save();
 
-        return redirect()->back();
+        return redirect()->route('allPlayers', $request->t_id)->with('success', 'Speler toegevoegd');
     }
     /*
     Edit existing player in tournament with the new values
@@ -41,10 +50,13 @@ class PlayerController extends Controller
     Get player with matching id 
     Asign new data given to him from user
     Save data with given values and update player to the database
+
+    update: It was way smoother to give the request the tournament id instead of the URL, so web.php is now only with a request 
+    instead of request and tournament id, also got a tip from ruben to return to given page instead of return redirect()->back();
     */
-    public function edit_player(Request $request, $id)
+    public function edit_player(Request $request)
     {
-        $data = Player::find($id);
+        $data = Player::findOrFail($request->player_id);
 
         $data->p_name = $request->p_name;
         $data->p_school = $request->p_school;
@@ -52,7 +64,7 @@ class PlayerController extends Controller
 
         $data->save();
 
-        return redirect()->back();
+        return redirect()->route('allPlayers', $request->t_id)->with('success', 'Speler gewijzigd');
     }
     /*
     Delete player from tournament
@@ -63,11 +75,17 @@ class PlayerController extends Controller
     */
     public function delete_player(Request $request, $tournamentId)
     {
+        $tournament = Tournament::findOrFail($tournamentId);
+
+        if ($tournament->t_started) {
+            return redirect()->route('allPlayers', $tournamentId)->with('error', 'Toernooi is al gestart, kan geen spelers verwijderen');
+        }
+
         Player::where('id', $request->player_id)
             ->where('t_id', $tournamentId)
             ->delete();
 
-        return redirect()->back()->with('success', 'Player deleted');
+        return redirect()->route('allPlayers', $tournamentId)->with('success', 'Player is verwijderd');
     }
     /*
     Get everyplayer in tournament
@@ -140,4 +158,3 @@ class PlayerController extends Controller
         $reader->close();
     }
 }
-?>
