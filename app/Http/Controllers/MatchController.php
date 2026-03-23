@@ -25,6 +25,13 @@ class MatchController extends Controller
     */
     public function generate_Matches($t_id)
     {
+
+        $tournament = Tournament::findOrFail($t_id);
+
+        if ($tournament->t_started != 1) {
+            return redirect()->route('matches.show', $t_id)->with('error', 'Start eerst het toernooi!');
+        }
+
         $lastRound = Matches::where('t_id', $t_id)->max('m_round');
         $m_round = $lastRound ? $lastRound + 1 : 1;
 
@@ -35,7 +42,7 @@ class MatchController extends Controller
                 ->exists();
 
             if ($unfinished) {
-                return redirect()->back()->with('error', 'Finish current round first');
+                return redirect()->route('matches.show', $t_id)->with('error', 'Finish current round first');
             }
         }
 
@@ -50,7 +57,7 @@ class MatchController extends Controller
 
         if ($players->count() === 1) {
             $winner = Player::find($players->first());
-            return redirect()->back()->with('success', "{$winner->p_name} heeft gewonnen!");
+            return redirect()->route('matches.show', $t_id)->with('success', "{$winner->p_name} heeft gewonnen!");
         }
 
         $bye = $m_round == 1 ? $this->byeFunctionality($t_id) : 0;
@@ -71,7 +78,7 @@ class MatchController extends Controller
                 $i--;
             }
         }
-        return redirect()->back()->with('success', "Round {$m_round} generated");
+        return redirect()->route('matches.show', $t_id)->with('success', "Round {$m_round} generated");
     }
     /*
     Calculates how many byés are needed in a tournament
@@ -94,26 +101,27 @@ class MatchController extends Controller
     }
     /*
     Get all matches based on if played or not
+
+    update: had to give player id with the match model so the player data got send instead of only the id
     */
     public function getAllMatches($id)
     {
-        return view('Match', [
-            'tournament' => Tournament::findOrFail($id),
+        $tournament = Tournament::findOrFail($id);
 
-            'openMatches' => Matches::with(['player1'], ['player2'])
+        $matches = Matches::with(['player1', 'player2'])
             ->where('t_id', $id)
-            ->whereNull('p_wid')
-            ->get(),
+            ->orderBy('m_round')
+            ->get();
 
-            /*
-            'openMatches' => Matches::where('t_id', $id)
-                ->whereNull('p_wid')
-                ->get(),
-            */
+        $rounds = $matches->groupBy('m_round');
 
-            'scoredMatches' => Matches::where('t_id', $id)
-                ->whereNotNull('s_id')
-                ->get(),
+        return view('Match', [
+            'tournament' => $tournament,
+
+            'openMatches' => $matches->whereNull('p_wid'),
+            'scoredMatches' => $matches->whereNotNull('p_wid'),
+
+            'rounds' => $rounds 
         ]);
     }
     /*
@@ -134,6 +142,10 @@ class MatchController extends Controller
 
         $s1 = (int) $request->s1;
         $s2 = (int) $request->s2;
+
+        if ($s1 < 0 || $s2 < 0) {
+            return back()->with('error', 'Mag geen scores lager dan 0');
+        }
 
         $score = Score::create([
             's_str' => $s1 . '-' . $s2
@@ -167,6 +179,6 @@ class MatchController extends Controller
         }
 
 
-        return redirect()->back();
+        return redirect()->route('matches.show', $tournamentId)->with('success', 'Score gegeven!');
     }
 }

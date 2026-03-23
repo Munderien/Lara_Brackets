@@ -85,3 +85,18 @@ body {
   transform: scale(1.05);
   box-shadow: 0 5px 20px rgba(99,102,241,0.5);
 }
+
+/* Alert messages */
+.alert-success {
+    background: #22c55e;
+    color: #000;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.alert-danger {
+    background: #ef4444;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+}

@@ -32,4 +32,11 @@ class IndexController extends Controller
     {
         return view('AllTournaments');
     }
+    public function allPlayers($id)
+    {
+        $tournament = Tournament::findOrFail($id);
+        $players = Player::where('t_id', $id)->get();
+
+        return view('allPlayers', compact('tournament', 'players'));
+    }
 }
